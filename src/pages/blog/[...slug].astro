@@ -90,7 +90,9 @@ const relatedPosts = otherPosts
             )
         }
 
-        <Content components={{ Chip, FolderList, Button, Callout, Spacer, Image }} />
+        <div class="blog-content">
+            <Content components={{ Chip, FolderList, Button, Callout, Spacer, Image }} />
+        </div>
 
         {
             relatedPosts.length > 0 && (

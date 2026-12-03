@@ -11,7 +11,7 @@ h6 {
 }
 
 h1 {
-  @apply text-4xl mb-1;
+  @apply text-4xl mb-1 mt-10;
 }
 
 h2 {
@@ -224,7 +224,7 @@ ul.contains-task-list li.task-list-item>input[type="checkbox"]:checked {
 
 /* LINKS */
 a {
-  @apply text-base underline decoration-dotted underline-offset-4 decoration-2;
+  @apply text-base underline decoration-solid underline-offset-4 decoration-2;
   text-decoration-skip-ink: none;
   text-decoration-color: var(--brand-color);
 }
@@ -347,4 +347,24 @@ tbody tr:last-child td {
 
 tbody tr:hover td {
   @apply bg-stone-100 dark:bg-neutral-900 transition-colors;
+}
+
+/* BLOG LEAD PARAGRAPH */
+.blog-content > p:nth-child(1 of :not(:empty):not(:has(> img:only-child)):not(:has(> br:only-child))) {
+  font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.3rem);
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  color: color-mix(in srgb, var(--color-text) 85%, transparent);
+  @apply my-7;
+}
+
+.blog-content > p:nth-child(1 of :not(:empty):not(:has(> img:only-child)):not(:has(> br:only-child))) :is(a, span, strong, em) {
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.blog-content > p:nth-child(1 of :not(:empty):not(:has(> img:only-child)):not(:has(> br:only-child))) code {
+  font-size: 0.85em;
 }

@@ -48,3 +48,16 @@ export function resolveSlugParam(rawSlug: string, collection: string) {
 
   return cleaned;
 }
+
+/**
+ * Format a work start or end date as "Mon YYYY", or "Present" when an end date is in the future.
+ */
+export function formatWorkDate(date: string | Date, isEndDate = false): string {
+  if (date instanceof Date) {
+    if (isEndDate && date.getTime() > Date.now()) {
+      return "Present";
+    }
+    return date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  }
+  return date;
+}

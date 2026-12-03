@@ -16,7 +16,7 @@ const { title, description, date, url, tags = [], showArrow = true } = Astro.pro
 
 <a
     href={url}
-    class="post-item block my-0 py-5 no-underline hover:transition-all muted-hover relative group px-4 md:px-5 rounded-xl"
+    class="post-item block my-0 py-5 no-underline hover:transition-all muted-hover relative group px-4 md:px-5 rounded-none"
     data-filter-tags={tags.join(",")}
 >
     <div class="flex flex-col h-full">
@@ -40,7 +40,7 @@ const { title, description, date, url, tags = [], showArrow = true } = Astro.pro
             tags.length > 0 && (
                 <div class="flex flex-wrap gap-2 mt-auto">
                     {tags.map((tag) => (
-                        <span class="bg-stone-100 dark:bg-neutral-800/80 text-stone-700 dark:text-neutral-300 text-xs font-medium px-2.5 py-1 rounded-md border border-stone-200/50 dark:border-neutral-700/50 transition-colors group-hover:border-stone-300 dark:group-hover:border-neutral-600">
+                        <span class="bg-stone-100 dark:bg-neutral-800/80 text-stone-700 dark:text-neutral-300 text-xs font-medium px-2.5 py-1 rounded-none border border-stone-200/50 dark:border-neutral-700/50 transition-colors group-hover:border-stone-300 dark:group-hover:border-neutral-600">
                             {tag}
                         </span>
                     ))}

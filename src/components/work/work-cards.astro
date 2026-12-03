@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import { SITE } from "@/consts";
 import WorkCard from "@/components/ui/WorkCard.astro";
-import { resolveSlugParam } from "@/lib/utils";
+import { resolveSlugParam, formatWorkDate } from "@/lib/utils";
 
 const works = await getCollection("work");
 let countWorks = 0;
@@ -24,9 +24,6 @@ const renderWorks = obeyCount ? newWorks : works;
     <h3 class="mb-5">Work Experience</h3>
     {
         renderWorks.map((work: any) => {
-            const formatDate = (d: string | Date) => 
-                d instanceof Date ? d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : d;
-            
             const rawSlug = work.data?.slug || work.id;
             const slugParam = resolveSlugParam(rawSlug, "work");
 
@@ -34,9 +31,9 @@ const renderWorks = obeyCount ? newWorks : works;
                 <WorkCard
                     title={work.data.company}
                     description={work.data.description}
-                    date={formatDate(work.data.dateStart)}
+                    date={formatWorkDate(work.data.dateStart)}
                     url={`/work/${slugParam}`}
-                    endDate={formatDate(work.data.dateEnd)}
+                    endDate={formatWorkDate(work.data.dateEnd, true)}
                     role={work.data.role}
                 />
             );
